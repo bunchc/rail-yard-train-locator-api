@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
   title: Rail Yard Train Locator Service
-  version: 1.0.0
-  description: API for locating trains within a rail yard.
+  version: 1.0.0-dev
+  description: API for locating trains within a rail yard. This is a development version.
 servers:
   - url: https://api.example.com/rail-yard
     description: Main API server
@@ -12,25 +12,25 @@ components:
     TrainLocation:
       type: object
       properties:
-        train_id: 
+        train_id:
           type: string
           description: Unique identifier for the train.
           example: XTR-42
-        location: 
+        location:
           type: string
           description: Current location of the train within the rail yard.
           example: Section A, Track 3
-        timestamp: 
+        timestamp:
           type: string
           format: date-time
           description: Timestamp of the location update.
           example: '2024-01-01T12:00:00Z'
-        speed: 
+        speed:
           type: number
           format: float
           description: Current speed of the train in mph.
           example: 25.5
-        direction: 
+        direction:
           type: string
           description: Current direction of the train.
           example: North
@@ -38,7 +38,7 @@ components:
         - train_id
         - location
         - timestamp
-    
+
     TrainLocationList:
       type: object
       properties:
@@ -120,8 +120,8 @@ paths:
           description: Bad request.
         '500':
           description: Internal server error.
-    security:
-      - apiKeyAuth: []
+      security:
+        - apiKeyAuth: []
   /trains/{train_id}:
     get:
       summary: Retrieve a specific train's location.
@@ -147,8 +147,8 @@ paths:
           description: Train not found.
         '500':
           description: Internal server error.
-    security:
-      - apiKeyAuth: []
+      security:
+        - apiKeyAuth: []
 tags:
   - name: trains
     description: Operations related to train locations.
